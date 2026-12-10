@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casino Tycoon - Official Game Page</title>
+<style>
+  :root{--bg:#100c1c;--card:#1d1630;--gold:#f2c14e;--text:#f4f1fa;--muted:#b5adc9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif}
+  nav{position:sticky;top:0;background:#100c1cee;padding:12px 16px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;z-index:1}
+  a{color:var(--gold);text-decoration:none}
+  header{text-align:center;padding:40px 16px 0;max-width:960px;margin:auto}
+  h1{font-size:clamp(2.4rem,8vw,4.5rem);color:var(--gold)}
+  h2{color:var(--gold);margin-bottom:16px}
+  section{max-width:960px;margin:auto;padding:40px 16px}
+  img,video,iframe{display:block;width:100%;border-radius:12px}
+  video,iframe{aspect-ratio:16/9;border:0;background:#000}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+  .tags span{border:1px solid var(--gold);border-radius:99px;padding:3px 14px;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:12px;padding:20px}
+  .btn{display:inline-block;background:var(--gold);color:#100c1c;font-weight:700;padding:10px 22px;border-radius:8px;margin-top:14px}
+  .note{color:var(--muted);font-size:.9rem;margin-top:12px}
+  ul{padding-left:20px}
+  footer{text-align:center;color:var(--muted);padding:32px 16px;border-top:1px solid #332a4d}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a><a href="#media">Media</a><a href="#roadmap">Roadmap</a><a href="#reviews">Reviews</a><a href="#support">Support</a>
+</nav>
+
+<header>
+  <h1>Casino Tycoon</h1>
+  <p>Build it. Run it. Make the house win.</p>
+
+  <div class="tags">
+    <span>Simulation</span><span>Management</span><span>Tycoon</span><span>First-Person</span><span>Single-player</span>
+  </div>
+  <p><strong>Release date: June 18, 2027</strong> &middot; PC (Windows)</p>
+  <p class="note">Studio: Lucky Chip Studio &middot; Publisher: Golden Table Games</p>
+  <br>
+  <img id="hero" alt="Casino Tycoon key art">
+</header>
+
+<section id="about">
+  <h2>About the game</h2>
+
+  <p>Casino Tycoon is a casino management simulator inspired by games such as Supermarket Simulator and TCG Card Shop Simulator. Start with a small room, place your machines, look after your guests and turn your earnings into a bigger and better casino.</p>
+  <ul>
+    <li>Buy and arrange casino machines</li>
+    <li>Manage your money and plan upgrades</li>
+    <li>Expand your casino at your own pace</li>
+  </ul>
+</section>
+
+<section id="media">
+  <h2>Gameplay</h2>
+  <img id="gameplay" alt="Gameplay screenshot">
+  <br>
+  <h2>Gameplay trailer</h2>
+  <div id="video"></div>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap 2027</h2>
+  <div class="grid">
+    <div class="card"><h3>Q1</h3><p>Closed playtests, bug fixing and balancing.</p></div>
+    <div class="card"><h3>Q2</h3><p>Public demo and full release on June 18.</p></div>
+    <div class="card"><h3>Q3</h3><p>New machines and decorations.</p></div>
+    <div class="card"><h3>Q4</h3><p>Staff management update and holiday event.</p></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>What critics say</h2>
+  <div class="grid">
+    <div class="card"><p>"One more shift turned into three more hours."</p><p class="note">9/10 - PixelPit (fictional outlet)</p></div>
+    <div class="card"><p>"A relaxing loop with a satisfying sense of growth."</p><p class="note">8/10 - The Imaginary Gamer (fictional outlet)</p></div>
+    <div class="card"><p>"Arranging the floor is half the fun."</p><p class="note">8.5/10 - Mock Review Weekly (fictional outlet)</p></div>
+  </div>
+  <p class="note">These reviews and outlets are made up for a student project.</p>
+</section>
+
+<section id="support">
+  <h2>Support us</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Patreon</h3>
+      <p>Follow development, get devlogs and vote on new features.</p>
+      <a class="btn" id="patreon" target="_blank" rel="noopener">Become a patron</a>
+    </div>
+    <div class="card">
+      <h3>High Roller Edition (pre-order)</h3>
+      <p>Order before June 18, 2027 and get:</p>
+      <ul><li>Golden slot machine skin</li><li>VIP carpet and neon sign</li><li>Bonus in-game starting cash</li></ul>
+      <a class="btn" id="preorder" target="_blank" rel="noopener">Pre-order</a>
+    </div>
+  </div>
+  <p class="note">Casino Tycoon is a video game. It does not offer real-money gambling.</p>
+</section>
+
+<footer>
+  <p>Developed by <strong>Lucky Chip Studio</strong> &middot; Published by <strong>Golden Table Games</strong></p>
+  <p>&copy; 2026 Casino Tycoon</p>
+</footer>
+
+<script>
+const CONFIG = {
+  gameplay: "src/public/gameplay.png",  
+  poster:   "src/public/poster.svg",    
+  video:    "src/public/trailer.mp4",   
+  patreon:  "",                        
+  preorder: ""                        
+};
+
+document.getElementById("gameplay").src = CONFIG.gameplay;
+
+const yt = CONFIG.video.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+const player = document.createElement(yt ? "iframe" : "video");
+if (yt) {
+  player.src = "https://www.youtube.com/embed/" + yt[1];
+  player.title = "Gameplay trailer";
+  player.allow = "encrypted-media; picture-in-picture; fullscreen";
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+} else {
+  player.controls = true;
+  player.poster = CONFIG.poster;
+  player.src = CONFIG.video;
+}
+document.getElementById("video").appendChild(player);
+
+for (const id of ["patreon", "preorder"]) {
+  if (CONFIG[id]) document.getElementById(id).href = CONFIG[id];
+}
+</script>
+</body>
+</html>
